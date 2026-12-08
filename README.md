@@ -78,6 +78,8 @@ The page uses a modern "soft-glow" look: aurora gradient glows behind the hero, 
 | `.nav-pill` | Frosted floating navigation bar. |
 | `.lift` | Gentle hover lift for cards. |
 | `.text-gradient-aurora` | Animated multi-colour gradient text. |
+| `.testimonial-quote` / `.testimonial-avatar` | Testimonials section (`#testimonials`): serif pull-quotes and initials avatars. Quotes are verbatim from LinkedIn recommendations; copy a `<figure>` block to add one. |
+| `.yt-lite` | Keynote cards: YouTube thumbnail + play button; the real player loads only on click. |
 | `.soft-divider` | Faint gradient line between sections. |
 
 All motion is disabled for visitors with *Reduce motion* enabled, and content stays visible if JavaScript or a CDN fails (the `reveal-ready` class is only added when JS runs).
