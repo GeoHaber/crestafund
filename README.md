@@ -66,6 +66,22 @@ Log into your domain registrar (GoDaddy, Namecheap, Google Domains/Squarespace, 
 
 ---
 
+## Design System & Animations
+
+The page uses a modern "soft-glow" look: aurora gradient glows behind the hero, a floating pill nav, pill buttons/tags, large tight headings and `rounded-3xl` cards. Reusable classes (defined in the `<style>` block of `index.html`):
+
+| Class | What it does |
+| :--- | :--- |
+| `.reveal` | Fades/slides an element up the first time it scrolls into view. Stagger with inline `style="--reveal-delay: 150ms"`. Section headings and `.glass-card`s get it automatically. |
+| `.law-card` + `.law-quote` | Haber's Laws cards: glowing animated top edge and a light sweep across the quote. Colour comes from `--law-color`. |
+| `.aurora` / `.aurora-blob` | Slowly drifting blurred colour fields behind the hero. |
+| `.nav-pill` | Frosted floating navigation bar. |
+| `.lift` | Gentle hover lift for cards. |
+| `.text-gradient-aurora` | Animated multi-colour gradient text. |
+| `.soft-divider` | Faint gradient line between sections. |
+
+All motion is disabled for visitors with *Reduce motion* enabled, and content stays visible if JavaScript or a CDN fails (the `reveal-ready` class is only added when JS runs).
+
 ## Local Preview & Verification
 
 To preview locally on your machine:
