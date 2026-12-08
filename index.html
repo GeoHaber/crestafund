@@ -373,6 +373,21 @@
     .yt-lite:focus-visible { outline: 2px solid var(--mint, #5fe0bf); outline-offset: 3px; }
     .yt-lite iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+
+    /* ---------- Testimonials (#testimonials) ----------
+       .testimonial-quote  : serif pull-quote text.
+       .testimonial-avatar : initials in a mint ring (no third-party photos). */
+    .testimonial-quote {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(1.35rem, 1.8vw, 1.7rem); line-height: 1.35; color: #e8ebe7;
+    }
+    .testimonial-avatar {
+      flex: none; width: 48px; height: 48px; border-radius: 9999px;
+      display: grid; place-items: center;
+      font: 600 0.9rem 'Inter', sans-serif; letter-spacing: .04em;
+      color: var(--mint); border: 1px solid rgba(95,224,191,.45); background: rgba(95,224,191,.08);
+    }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -1020,6 +1035,59 @@
           </div>
 
         </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION
+         Quotes are copied word for word from LinkedIn recommendations received by
+         George Haber (linkedin.com/in/georgehaber). To add one, copy a <figure> block
+         and keep the text verbatim. -->
+    <section id="testimonials" class="scroll-mt-24 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 soft-divider">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="eyebrow mb-4">In Their Words</div>
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tighter mb-4">
+          What people say about <span class="text-gradient-teal">George</span>
+        </h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Selected from 19 recommendations on LinkedIn.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <figure class="glass-card rounded-3xl lift p-8 sm:p-10 flex flex-col justify-between">
+          <blockquote class="testimonial-quote">
+            “Looking for the CEO of the most promising start-up of the 21st century, or for a VC fund dedicated to exponential technologies? Then your best choice shall be George!”
+          </blockquote>
+          <figcaption class="mt-8 flex items-center gap-4">
+            <span class="testimonial-avatar" aria-hidden="true">GS</span>
+            <span>
+              <span class="block text-white font-semibold">Geo Scripcariu</span>
+              <span class="block text-sm text-slate-400">Quantum &amp; Agentic AI · Ex-Booz Allen · European Startup Association</span>
+            </span>
+          </figcaption>
+        </figure>
+
+        <figure class="glass-card rounded-3xl lift p-8 sm:p-10 flex flex-col justify-between">
+          <blockquote class="testimonial-quote">
+            “As a reporter, I've followed George through his various start-ups and ventures. He's been fair, straight and patient with me. He is good at explaining technology. But he is even better at putting things into context and making me understand why that is important -- in the social and economic sense. Most important, while I do meet a lot of smart people in Silicon Valley, I find George not just smart but exceptionally conscientious and very kind. I love that about him.”
+          </blockquote>
+          <figcaption class="mt-8 flex items-center gap-4">
+            <span class="testimonial-avatar" aria-hidden="true">JY</span>
+            <span>
+              <span class="block text-white font-semibold">Junko Yoshida</span>
+              <span class="block text-sm text-slate-400">CEO, Yoshida &amp; Associates LLC · Technology journalist</span>
+            </span>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="https://www.linkedin.com/in/georgehaber/details/recommendations/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-mono" style="color: var(--mint)">
+          <span>Read all recommendations on LinkedIn</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 ml-1.5"></i>
+        </a>
       </div>
     </section>
 
