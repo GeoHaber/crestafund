@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-site-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Verify index.html and local asset references
+        run: |
+          python -c "
+          import pathlib, re
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          assert len(html) > 1000, 'index.html unexpectedly small'
+          for target in re.findall(r'(?:src|href)=\"([^\"]+)\"', html):
+              if target.startswith(('http://', 'https://', 'mailto:', 'data:', '#')):
+                  continue
+              assert pathlib.Path(target).exists(), f'Missing local asset: {target}'
+          print('crestafund static asset check OK')
+          "
