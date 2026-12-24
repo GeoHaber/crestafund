@@ -32,5 +32,27 @@ jobs:
               if target.startswith(('http://', 'https://', 'mailto:', 'data:', '#')):
                   continue
               assert pathlib.Path(target).exists(), f'Missing local asset: {target}'
+          for target in re.findall(r'url\(([^)]+)\)', pathlib.Path('assets/site.css').read_text(encoding='utf-8')):
+              assert (pathlib.Path('assets') / target).exists(), f'Missing stylesheet file: {target}'
           print('crestafund static asset check OK')
           "
+
+      - name: Verify that published checksums match the downloads
+        run: |
+          python -c "
+          import hashlib, pathlib, re
+          html = pathlib.Path('index.html').read_text(encoding='utf-8')
+          files = list(pathlib.Path('downloads').glob('*.exe'))
+          assert files, 'No downloads found'
+          entries = re.findall(r'<article.*?</article>', html, re.S)
+          for f in files:
+              entry = [e for e in entries if f'downloads/{f.name}' in e]
+              assert len(entry) == 1, f'{f.name} must be linked from exactly one entry'
+              assert hashlib.sha256(f.read_bytes()).hexdigest() in entry[0], f'Wrong or missing checksum for {f.name}'
+              assert f'Get-FileHash {f.name}' in entry[0], f'Check instructions do not name {f.name}'
+          print('download checksums OK')
+          "
+
+      - name: Refuse to publish while a note to fill in is still visible
+        run: |
+          if grep -n 'class="gap"' index.html; then echo 'Fill in or remove the notes above first'; exit 1; fi
