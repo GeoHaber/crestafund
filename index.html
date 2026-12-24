@@ -11,19 +11,21 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.crestafund.com/">
   <meta property="og:image" content="https://www.crestafund.com/assets/images/share.png">
-  <meta property="og:image:alt" content="Cresta Fund: Investing in accumulated intelligence, above layers rising from left to right">
+  <meta property="og:image:alt" content="Cresta Fund: Investing in accumulated intelligence, beside a neural network drawn in dots">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#1a2bcb">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Mona-Sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/hero.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="27" height="27">Cresta Fund</a>
+    <a class="brand" href="#top">Cresta Fund</a>
     <nav aria-label="Main">
       <a href="#thesis">Approach</a>
       <a href="#founder">Story</a>
@@ -31,50 +33,45 @@
       <a href="#learn">Learn</a>
       <a href="#pitch">Contact</a>
     </nav>
+    <button type="button" class="theme" role="switch" aria-checked="false" hidden>Dark mode<i aria-hidden="true"></i></button>
   </div>
 </header>
 
 <main id="main">
 
 <div class="hero" id="hero">
+  <canvas aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1>Investing in accumulated intelligence</h1>
-    <p class="lead">Cresta Fund is a Silicon Valley venture fund. We back technical founders who build the foundations of AI: the chips, the models and the systems people depend on.</p>
-    <div class="btns">
-      <a class="btn" href="#thesis">See how we invest</a>
-      <a class="btn quiet" href="#pitch">Send us your pitch</a>
+    <div>
+      <h1>Investing in accumulated intelligence</h1>
+      <p class="big">We back technical founders who build the foundations of AI: the chips, the models and the systems people depend on.</p>
+      <a class="btn" href="#pitch">Send us your pitch</a>
     </div>
-  </div>
-  <div class="strata">
-    <svg viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#b88a44" d="M0 361.2L20 359.0L40 356.9L60 355.0L80 353.5L100 352.2L120 351.2L140 350.6L160 350.3L180 350.0L200 349.8L220 349.6L240 349.5L260 349.4L280 349.4L300 349.5L320 349.6L340 349.8L360 350.1L380 350.4L400 350.7L420 351.1L440 351.6L460 352.1L480 352.6L500 353.1L520 353.6L540 354.2L560 354.7L580 355.2L600 355.7L620 356.2L640 356.7L660 357.1L680 357.5L700 357.8L720 358.1L740 358.3L760 358.5L780 358.6L800 358.6L820 358.6L840 358.5L860 358.3L880 358.1L900 357.8L920 357.5L940 357.1L960 356.7L980 356.3L1000 355.8L1020 355.3L1040 354.8L1060 354.2L1080 353.7L1100 353.1L1120 352.6L1140 352.1L1160 351.6L1180 351.2L1200 350.8L1220 350.4L1240 350.1L1260 349.8L1280 349.6L1300 349.5L1320 349.4L1340 349.4L1360 349.4L1380 349.6L1400 349.7L1420 350.0L1440 350.2L1440 400.0L1420 400.0L1400 400.0L1380 400.0L1360 400.0L1340 400.0L1320 400.0L1300 400.0L1280 400.0L1260 400.0L1240 400.0L1220 400.0L1200 400.0L1180 400.0L1160 400.0L1140 400.0L1120 400.0L1100 400.0L1080 400.0L1060 400.0L1040 400.0L1020 400.0L1000 400.0L980 400.0L960 400.0L940 400.0L920 400.0L900 400.0L880 400.0L860 400.0L840 400.0L820 400.0L800 400.0L780 400.0L760 400.0L740 400.0L720 400.0L700 400.0L680 400.0L660 400.0L640 400.0L620 400.0L600 400.0L580 400.0L560 400.0L540 400.0L520 400.0L500 400.0L480 400.0L460 400.0L440 400.0L420 400.0L400 400.0L380 400.0L360 400.0L340 400.0L320 400.0L300 400.0L280 400.0L260 400.0L240 400.0L220 400.0L200 400.0L180 400.0L160 400.0L140 400.0L120 400.0L100 400.0L80 400.0L60 400.0L40 400.0L20 400.0L0 400.0Z"/>
-        <path fill="#8f8a7d" d="M180 350.0L200 349.7L220 348.9L240 347.7L260 346.2L280 344.3L300 342.3L320 340.0L340 337.7L360 335.3L380 332.9L400 330.5L420 328.2L440 325.9L460 323.9L480 321.9L500 320.2L520 318.7L540 317.4L560 316.5L580 315.9L600 315.6L620 315.8L640 315.9L660 315.9L680 315.9L700 315.8L720 315.6L740 315.3L760 315.0L780 314.5L800 314.1L820 313.5L840 312.9L860 312.3L880 311.7L900 311.0L920 310.3L940 309.6L960 308.9L980 308.2L1000 307.6L1020 306.9L1040 306.4L1060 305.8L1080 305.4L1100 305.0L1120 304.6L1140 304.4L1160 304.2L1180 304.1L1200 304.1L1220 304.1L1240 304.3L1260 304.5L1280 304.8L1300 305.2L1320 305.6L1340 306.1L1360 306.6L1380 307.2L1400 307.9L1420 308.5L1440 309.2L1440 350.2L1420 350.0L1400 349.7L1380 349.6L1360 349.4L1340 349.4L1320 349.4L1300 349.5L1280 349.6L1260 349.8L1240 350.1L1220 350.4L1200 350.8L1180 351.2L1160 351.6L1140 352.1L1120 352.6L1100 353.1L1080 353.7L1060 354.2L1040 354.8L1020 355.3L1000 355.8L980 356.3L960 356.7L940 357.1L920 357.5L900 357.8L880 358.1L860 358.3L840 358.5L820 358.6L800 358.6L780 358.6L760 358.5L740 358.3L720 358.1L700 357.8L680 357.5L660 357.1L640 356.7L620 356.2L600 355.7L580 355.2L560 354.7L540 354.2L520 353.6L500 353.1L480 352.6L460 352.1L440 351.6L420 351.1L400 350.7L380 350.4L360 350.1L340 349.8L320 349.6L300 349.5L280 349.4L260 349.4L240 349.5L220 349.6L200 349.8L180 350.0Z"/>
-        <path fill="#aebac6" d="M440 325.9L460 323.5L480 320.7L500 317.4L520 313.9L540 310.1L560 306.2L580 302.2L600 298.4L620 294.7L640 290.9L660 286.9L680 282.9L700 278.8L720 274.9L740 271.2L760 267.8L780 264.8L800 262.3L820 260.3L840 258.9L860 258.2L880 257.9L900 257.6L920 257.4L940 257.2L960 257.0L980 256.9L1000 256.8L1020 256.8L1040 256.8L1060 256.9L1080 257.0L1100 257.1L1120 257.3L1140 257.5L1160 257.8L1180 258.0L1200 258.4L1220 258.7L1240 259.0L1260 259.4L1280 259.8L1300 260.1L1320 260.5L1340 260.9L1360 261.2L1380 261.6L1400 261.9L1420 262.2L1440 262.4L1440 309.2L1420 308.5L1400 307.9L1380 307.2L1360 306.6L1340 306.1L1320 305.6L1300 305.2L1280 304.8L1260 304.5L1240 304.3L1220 304.1L1200 304.1L1180 304.1L1160 304.2L1140 304.4L1120 304.6L1100 305.0L1080 305.4L1060 305.8L1040 306.4L1020 306.9L1000 307.6L980 308.2L960 308.9L940 309.6L920 310.3L900 311.0L880 311.7L860 312.3L840 312.9L820 313.5L800 314.1L780 314.5L760 315.0L740 315.3L720 315.6L700 315.8L680 315.9L660 315.9L640 315.9L620 315.8L600 315.6L580 315.9L560 316.5L540 317.4L520 318.7L500 320.2L480 321.9L460 323.9L440 325.9Z"/>
-        <path fill="#7298b8" d="M680 282.9L700 278.7L720 274.0L740 268.7L760 263.1L780 257.4L800 251.7L820 246.3L840 241.4L860 237.0L880 232.9L900 229.0L920 225.1L940 221.5L960 218.2L980 215.2L1000 212.6L1020 210.5L1040 209.0L1060 208.1L1080 207.8L1100 207.6L1120 207.5L1140 207.2L1160 207.0L1180 206.8L1200 206.5L1220 206.2L1240 206.0L1260 205.7L1280 205.4L1300 205.2L1320 204.9L1340 204.7L1360 204.5L1380 204.3L1400 204.1L1420 204.0L1440 203.9L1440 262.4L1420 262.2L1400 261.9L1380 261.6L1360 261.2L1340 260.9L1320 260.5L1300 260.1L1280 259.8L1260 259.4L1240 259.0L1220 258.7L1200 258.4L1180 258.0L1160 257.8L1140 257.5L1120 257.3L1100 257.1L1080 257.0L1060 256.9L1040 256.8L1020 256.8L1000 256.8L980 256.9L960 257.0L940 257.2L920 257.4L900 257.6L880 257.9L860 258.2L840 258.9L820 260.3L800 262.3L780 264.8L760 267.8L740 271.2L720 274.9L700 278.8L680 282.9Z"/>
-        <path fill="#3a6da6" d="M900 229.0L920 224.5L940 219.1L960 212.9L980 206.1L1000 198.8L1020 191.4L1040 183.9L1060 176.7L1080 169.8L1100 163.0L1120 156.1L1140 149.6L1160 143.5L1180 138.0L1200 133.4L1220 129.8L1240 127.5L1260 126.5L1280 126.4L1300 126.3L1320 126.4L1340 126.5L1360 126.8L1380 127.2L1400 127.7L1420 128.2L1440 128.8L1440 203.9L1420 204.0L1400 204.1L1380 204.3L1360 204.5L1340 204.7L1320 204.9L1300 205.2L1280 205.4L1260 205.7L1240 206.0L1220 206.2L1200 206.5L1180 206.8L1160 207.0L1140 207.2L1120 207.5L1100 207.6L1080 207.8L1060 208.1L1040 209.0L1020 210.5L1000 212.6L980 215.2L960 218.2L940 221.5L920 225.1L900 229.0Z"/>
-        <path fill="#123d73" d="M1120 156.1L1140 149.3L1160 141.0L1180 131.4L1200 121.2L1220 110.8L1240 100.7L1260 91.5L1280 82.9L1300 74.3L1320 66.0L1340 58.3L1360 51.5L1380 45.6L1400 40.8L1420 37.5L1440 35.7L1440 128.8L1420 128.2L1400 127.7L1380 127.2L1360 126.8L1340 126.5L1320 126.4L1300 126.3L1280 126.4L1260 126.5L1240 127.5L1220 129.8L1200 133.4L1180 138.0L1160 143.5L1140 149.6L1120 156.1Z"/>
-    </svg>
-    <ol class="eras">
-      <li style="--c:#b88a44"><b>Cave drawings</b>40,000 years ago</li>
-      <li style="--c:#8f8a7d"><b>Tablets</b>Knowledge you can carry</li>
-      <li style="--c:#aebac6"><b>Printing</b>Knowledge you can copy</li>
-      <li style="--c:#7298b8"><b>Radio</b>Knowledge sent far away</li>
-      <li style="--c:#3a6da6"><b>Digital</b>Shared in an instant</li>
-      <li style="--c:#123d73"><b>AI</b>Knowledge we can put to work</li>
-    </ol>
-    <div class="wrap note">
-      <p>Each layer rests on the ones before it. That is why George Haber, our founder, says the A in AI stands for accumulated: it draws on what people have written, drawn and worked out so far.</p>
+    <div class="stage">
+      <div class="eras" role="group" aria-label="Choose a picture">
+        <button type="button">Cave wall</button>
+        <button type="button">Printed letter</button>
+        <button type="button">Chip</button>
+        <button type="button">Neural network</button>
+        <button type="button" class="pause">Pause</button>
+      </div>
+      <p class="era-note" hidden>People were leaving pictures on cave walls some 40,000 years ago. George calls it the first time people stored information.</p>
+      <p class="era-note" hidden>Printing let a page be copied. Knowledge could reach people its author would never meet.</p>
+      <p class="era-note" hidden>Chips made knowledge digital. It could cross the world in an instant.</p>
+      <p class="era-note">Now machines can learn from all of it. That is why our founder, George Haber, says the A in AI stands for accumulated.</p>
     </div>
   </div>
 </div>
 
 <section id="thesis">
-  <div class="wrap split">
-    <div>
-      <h2>What we look for</h2>
-      <p class="lead" style="margin-top:1.4rem">We lead or co-invest in Seed and Series A rounds for technical teams.</p>
-      <p>We are engineers first. You would work with an investor who has designed chips, written production code and taken companies from an idea to a sale.</p>
-      <span class="gap">To fill in: the companies Cresta Fund has invested in, if you want them listed. The current site names none.</span>
+  <div class="wrap">
+    <div class="split">
+      <h2>Engineers who back engineers</h2>
+      <div>
+        <p class="big">Cresta Fund is a Silicon Valley venture fund, founded in 2013. We lead or co-invest in Seed and Series A rounds for technical teams.</p>
+        <p>You would work with an investor who has designed chips, written production code and taken companies from an idea to a sale.</p>
+        <span class="gap">To fill in: the companies Cresta Fund has invested in, if you want them listed. The current site names none.</span>
+      </div>
     </div>
     <ul class="areas" id="focus">
       <li><h3>Chips built for AI</h3><p>AI is held back by how fast chips can move data and how much power they use. We look for new designs that ease either one, from data centers to small devices.</p></li>
@@ -88,49 +85,46 @@
 <section id="founder">
   <div class="wrap">
     <div class="founder">
-      <figure>
-        <img src="assets/images/george-haber.jpg" alt="George Haber" width="385" height="361">
-        <figcaption><b>George T. Haber</b>Founder and Managing Partner, Cresta Fund<br>Founder, Chairman and CEO, ZenAIos</figcaption>
-      </figure>
+      <figure><img src="assets/images/george-haber.jpg" alt="George Haber" width="385" height="361"></figure>
       <div>
-        <h2>From designing chips to teaching machines</h2>
-        <p class="lead">George Haber has spent more than thirty years close to the hardware, watching one kind of machine after another learn to do more.</p>
+        <h2>He builds the machines, then backs the builders</h2>
+        <p class="big">George Haber has spent more than thirty years close to the hardware, watching one kind of machine after another learn to do more.</p>
+        <p class="caption"><b>George T. Haber</b>Founder and Managing Partner, Cresta Fund. Founder, Chairman and CEO, ZenAIos.</p>
+      </div>
+    </div>
+    <div class="split story">
+      <div>
         <p>He was a chip architect at Sun Microsystems, working on instructions that let a processor handle several numbers in one step. Fast work on many numbers at once is also what AI runs on today.</p>
         <p>He went on to found three companies, in digital video, 3D graphics and mobile video. Each was acquired. In 2013 he started Cresta Fund to back other technical founders.</p>
+      </div>
+      <div>
         <p>He now also leads ZenAIos, an operating system for hospitals that is in live clinical pilots. The idea goes back to his childhood family doctor, who knew the whole family's history. Its assistant, Zena, is meant to give every doctor that same picture. Zena presents the choices, and the doctor decides.</p>
         <p>George studied computer science and electrical engineering at the Technion in Israel and is named on more than 20 U.S. patents.</p>
       </div>
     </div>
-    <ol class="rows" id="track-record">
-      <li><span class="when">1989 to 1992</span><h3>Sun Microsystems</h3><p>Chip architect. Designed operations that add, subtract and multiply several numbers at once, part of Sun's Visual Instruction Set.</p></li>
-      <li><span class="when">1993 to 1996</span><h3>CompCore Multimedia</h3><p>Co-founder and CEO. Software that played digital video, and later DVDs, on ordinary PCs. <span class="sold">Acquired by Zoran for about $80 million.</span></p></li>
-      <li><span class="when">1997 to 2000</span><h3>GigaPixel</h3><p>Founder and CEO. Low-power 3D graphics chips that competed with NVIDIA for a place in the first Xbox. <span class="sold">Acquired by 3dfx for about $186 million.</span></p></li>
-      <li><span class="when">2000 to 2006</span><h3>Mobilygen</h3><p>Founder and CEO. Low-power chips for HD video on portable devices. <span class="sold">Later acquired by Maxim Integrated for about $33.5 million.</span></p></li>
-      <li><span class="when">2013 to today</span><h3>Cresta Fund</h3><p>Founder and Managing Partner. Investing in AI and the computing beneath it.</p></li>
-      <li><span class="when">Today</span><h3>ZenAIos</h3><p>Founder, Chairman and CEO. An operating system for hospitals. <a href="https://www.zenaios.com" rel="noopener">Visit ZenAIos</a></p></li>
+    <ol class="names" id="track-record">
+      <li><h3>Sun</h3><p><b>1989 to 1992.</b> Chip architect at Sun Microsystems. Designed operations that add, subtract and multiply several numbers at once.</p></li>
+      <li><h3>CompCore</h3><p><b>1993 to 1996.</b> Co-founder and CEO. Software that played digital video, and later DVDs, on ordinary PCs. Acquired by Zoran for about $80 million.</p></li>
+      <li><h3>GigaPixel</h3><p><b>1997 to 2000.</b> Founder and CEO. 3D graphics chips that competed with NVIDIA for a place in the first Xbox. Acquired by 3dfx for about $186 million.</p></li>
+      <li><h3>Mobilygen</h3><p><b>2000 to 2006.</b> Founder and CEO. Low-power chips for HD video on portable devices. Later acquired by Maxim Integrated for about $33.5 million.</p></li>
+      <li><h3>Cresta Fund</h3><p><b>2013 to today.</b> Founder and Managing Partner. Investing in AI and the computing beneath it.</p></li>
+      <li><h3>ZenAIos</h3><p><b>Today.</b> Founder, Chairman and CEO. An operating system for hospitals. <a href="https://www.zenaios.com" rel="noopener">Visit ZenAIos</a></p></li>
     </ol>
     <p class="fine">CompCore, GigaPixel and Mobilygen were companies George founded. They were not Cresta Fund investments. The amounts are approximate sale prices, not returns to investors, and past results do not predict future ones.</p>
   </div>
 </section>
 
-<div class="voice" id="testimonials">
-  <figure class="wrap">
-    <blockquote><p>“He is good at explaining technology. But he is even better at putting things into context and making me understand why that is important -- in the social and economic sense.”</p></blockquote>
-    <figcaption>Junko Yoshida, technology journalist, <a href="https://www.linkedin.com/in/georgehaber/details/recommendations/" rel="noopener">on LinkedIn</a></figcaption>
-  </figure>
-</div>
-
 <div class="laws" id="habers-laws">
   <div class="wrap">
     <div class="split">
       <h2>Haber's laws</h2>
-      <p class="lead">George sums up what each period taught him in one sentence. Together they explain where we look next.</p>
+      <p class="big">George sums up what each period taught him in one sentence. Together they explain where we look next.</p>
     </div>
     <ol>
-      <li><time>1993</time><div><q>If it can be done in Software, it will.</q><p>Playing video once took special chips. CompCore did it with software on an ordinary PC.</p></div></li>
-      <li><time>2021</time><div><q>AI does it better if it can be done.</q><p>Where people once wrote every rule by hand, a model can learn the rules from examples.</p></div></li>
-      <li><time>2025</time><div><q>AI is ‘AntiFragile’ — it learns from mistakes.</q><p>A useful system gets better because it is corrected, so the way it is corrected matters as much as the model.</p></div></li>
-      <li><time>2026</time><div><q>LLMs had their moment. MoEs + JEV have theirs.</q><p>LLMs are large general models, the kind behind today's chatbots. An MoE, or mixture of experts, shares the work among smaller specialists.</p></div></li>
+      <li><time>1993</time><q>If it can be done in Software, it will.</q><p>Playing video once took special chips. CompCore did it with software on an ordinary PC.</p></li>
+      <li><time>2021</time><q>AI does it better if it can be done.</q><p>Where people once wrote every rule by hand, a model can learn the rules from examples.</p></li>
+      <li><time>2025</time><q>AI is ‘AntiFragile’ — it learns from mistakes.</q><p>A useful system gets better because it is corrected, so the way it is corrected matters as much as the model.</p></li>
+      <li><time>2026</time><q>LLMs had their moment. MoEs + JEV have theirs.</q><p>LLMs are large general models, the kind behind today's chatbots. An MoE, or mixture of experts, shares the work among smaller specialists.</p></li>
     </ol>
   </div>
 </div>
@@ -139,23 +133,23 @@
   <div class="wrap">
     <div class="split">
       <h2>Software developed by our investments</h2>
-      <p class="lead">Programs you can download and use on your own computer. Each is a single Windows file that runs without an installer.</p>
+      <p class="big">Programs you can download and use on your own computer. Each is a single Windows file that runs without an installer.</p>
     </div>
     <div class="apps">
       <article class="app">
         <div>
           <h3>Culprit</h3>
-          <p class="lead">Find out what is slowing your PC down.</p>
-          <p>A small panel that names the app using the most processor, memory, graphics, disk or network. You can slow that app down, pause it or close it, see what held your PC up today, and get a warning about software that looks suspicious. Its readings and log stay on your computer.</p>
+          <p class="big">Find out what is slowing your PC down.</p>
+          <p>A small panel that names the app using the most processor, memory, graphics, disk or network. Slow that app down, pause it or close it. See what held your PC up today, and get a warning about software that looks suspicious. Its readings and log stay on your computer.</p>
           <a class="btn" href="downloads/Culprit-0.3.0.exe" download>Download Culprit for Windows</a>
-          <p class="meta">Version 0.3.0, 0.8 MB, 64-bit Windows</p>
+          <p>Version 0.3.0, 0.8 MB, 64-bit Windows</p>
           <details>
             <summary>Check your download</summary>
             <p>SHA-256 checksum:<br><code>055fae0c640d1d0fdbb503ea153cbb5691425349d0b264cd8ccde6eccd689598</code></p>
             <p>To check it, open PowerShell in your Downloads folder and run:<br><code>Get-FileHash Culprit-0.3.0.exe</code></p>
           </details>
         </div>
-        <figure class="shot">
+        <figure>
           <div class="panel" role="img" aria-label="Culprit panel with example readings: processor 34 percent, memory 81 percent, graphics 12 percent, disk 97 percent, network 230 kilobytes per second, each with the name of an app">
             <div style="--v:34%;--c:#5fa09a"><span>CPU<b>Browser</b></span><strong>34%</strong></div>
             <div style="--v:81%;--c:#e0a94a;--t:#e9bb68"><span>Memory<b>Photo editor</b></span><strong>81%</strong></div>
@@ -163,19 +157,19 @@
             <div style="--v:97%;--c:#e5775f;--t:#f08d77"><span>Disk<b>Backup</b></span><strong>97%</strong></div>
             <div style="--v:18%;--c:#5fa09a"><span>Network<b>Music</b></span><strong>230 KB/s</strong></div>
           </div>
-          <figcaption>Illustration of the panel with example readings.</figcaption>
+          <figcaption>Illustration with example readings</figcaption>
         </figure>
       </article>
       <article class="app">
         <div>
           <h3>Actual_Factual</h3>
-          <p class="lead">Follow any topic and see where each fact came from.</p>
+          <p class="big">Follow any topic and see where each fact came from.</p>
           <p>Describe what you want to follow in plain words. It gathers public news and updates, writes a briefing, and keeps a receipt for every source so you can check it. It runs on your own computer and opens in your browser.</p>
           <span class="gap">Suggested by the designer, not decided. If George approves it, this spot gets a download button for version 0.5.0 (Windows, 6.6 MB), its checksum, and a line on the seven-day trial and the price. If not, remove this entry.</span>
         </div>
-        <figure class="shot">
+        <figure>
           <img src="assets/images/actual-factual.webp" alt="Actual_Factual showing a dark globe with the United States highlighted and the words See what matters. Understand why." width="820" height="344">
-          <figcaption>The start screen of version 0.5.0.</figcaption>
+          <figcaption>The start screen of version 0.5.0</figcaption>
         </figure>
       </article>
     </div>
@@ -187,41 +181,48 @@
   <div class="wrap">
     <div class="split">
       <h2>How AI works, in four steps</h2>
-      <p class="lead">You do not need to be an engineer to follow it. It is based on a talk George gives.</p>
+      <p class="big">You do not need to be an engineer to follow it. This is based on a talk George gives.</p>
     </div>
     <ol class="steps">
-      <li style="--c:#b88a44"><h3>Gather</h3><p>Start with things people have made: books, articles, pictures, code.</p></li>
-      <li style="--c:#7298b8"><h3>Break it up</h3><p>Cut it into small pieces, called tokens, that a computer can count and compare.</p></li>
-      <li style="--c:#3a6da6"><h3>Train</h3><p>Powerful chips go over the pieces again and again until the model is good at predicting what comes next.</p></li>
-      <li style="--c:#123d73"><h3>Answer</h3><p>You ask a question. The model builds a reply one piece at a time from the patterns it learned.</p></li>
+      <li><h3>Gather</h3><p>Start with things people have made: books, articles, pictures, code.</p></li>
+      <li><h3>Break it up</h3><p>Cut it into small pieces, called tokens, that a computer can count and compare.</p></li>
+      <li><h3>Train</h3><p>Powerful chips go over the pieces again and again until the model is good at predicting what comes next.</p></li>
+      <li><h3>Answer</h3><p>You ask a question. The model builds a reply one piece at a time from the patterns it learned.</p></li>
     </ol>
-    <p class="lead advice">It can still be wrong. George's advice is to treat a serious question like a serious diagnosis: get a second opinion, and ask more than one AI.</p>
+    <p class="big advice">It can still be wrong. George's advice is to treat a serious question like a serious diagnosis: get a second opinion, and ask more than one AI.</p>
     <ul class="talks" id="insights">
-      <li><a href="https://www.youtube.com/watch?v=oXd_IeRH4s4" rel="noopener">AI Through an Entrepreneur's Eyes</a><p>Keynote at AI Expo Europe, on YouTube.</p></li>
-      <li><a href="https://www.youtube.com/watch?v=keLqsR0e-BE" rel="noopener">Haber's laws, GigaPixel and the Xbox race</a><p>Long interview on the IGDLCC podcast, episode 355, on YouTube.</p></li>
-      <li><a href="https://www.youtube.com/watch?v=1J0a3g-LHNE" rel="noopener">A hospital launches ZenAIos</a><p>Video about the launch at the Bihor County Emergency Clinical Hospital in Romania, on YouTube.</p></li>
+      <li><a href="https://www.youtube.com/watch?v=oXd_IeRH4s4" rel="noopener"><img src="https://i.ytimg.com/vi/oXd_IeRH4s4/hqdefault.jpg" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">AI Through an Entrepreneur's Eyes</a><p>Keynote at AI Expo Europe, on YouTube</p></li>
+      <li><a href="https://www.youtube.com/watch?v=keLqsR0e-BE" rel="noopener"><img src="https://i.ytimg.com/vi/keLqsR0e-BE/hqdefault.jpg" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">Haber's laws, GigaPixel and the Xbox race</a><p>Interview on the IGDLCC podcast, episode 355, on YouTube</p></li>
+      <li><a href="https://www.youtube.com/watch?v=1J0a3g-LHNE" rel="noopener"><img src="https://i.ytimg.com/vi/1J0a3g-LHNE/hqdefault.jpg" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">A hospital launches ZenAIos</a><p>The launch at the Bihor County Emergency Clinical Hospital in Romania, on YouTube</p></li>
     </ul>
   </div>
 </section>
 
+<div class="voice" id="testimonials">
+  <figure class="wrap">
+    <blockquote><p>“He is good at explaining technology. But he is even better at putting things into context and making me understand why that is important -- in the social and economic sense.”</p></blockquote>
+    <figcaption>Junko Yoshida, technology journalist, <a href="https://www.linkedin.com/in/georgehaber/details/recommendations/" rel="noopener">on LinkedIn</a></figcaption>
+  </figure>
+</div>
+
 <div class="contact" id="pitch">
-  <div class="wrap split">
-    <div>
-      <h2>Send us your pitch</h2>
-      <p class="lead" style="margin-top:1.4rem">It goes straight to George.</p>
-      <div class="btns"><a class="btn" href="mailto:george@crestafund.com?subject=Pitch%20for%20Cresta%20Fund&amp;body=Founder%3A%0ACompany%3A%0AStage%3A%0ALink%20to%20deck%20or%20prototype%3A%0A%0AWhat%20we%20have%20built%20and%20why%20it%20is%20hard%20to%20copy%3A%0A">Email george@crestafund.com</a></div>
-    </div>
-    <div>
-      <h3>What to include</h3>
-      <ul>
-        <li>Your name, your company and the round you are raising</li>
-        <li>A link to your deck, website or code</li>
-        <li>A working prototype, hardware measurements or data of your own</li>
-        <li>What makes it hard to copy</li>
-      </ul>
-      <dl>
-        <dt>Where we are</dt><dd>Silicon Valley, California, and Great Falls, Virginia</dd>
-      </dl>
+  <div class="wrap">
+    <h2>Show us what you are building</h2>
+    <div class="split">
+      <div>
+        <p class="big">Your pitch goes straight to George.</p>
+        <a class="btn" href="mailto:george@crestafund.com?subject=Pitch%20for%20Cresta%20Fund&amp;body=Founder%3A%0ACompany%3A%0AStage%3A%0ALink%20to%20deck%20or%20prototype%3A%0A%0AWhat%20we%20have%20built%20and%20why%20it%20is%20hard%20to%20copy%3A%0A">Email george@crestafund.com</a>
+      </div>
+      <div>
+        <h3>What to include</h3>
+        <ul>
+          <li>Your name, your company and the round you are raising</li>
+          <li>A link to your deck, website or code</li>
+          <li>A working prototype, hardware measurements or data of your own</li>
+          <li>What makes it hard to copy</li>
+        </ul>
+        <p style="margin-top:1.5rem">We are in Silicon Valley, California, and Great Falls, Virginia.</p>
+      </div>
     </div>
   </div>
 </div>

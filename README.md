@@ -1,12 +1,15 @@
 # Cresta Fund website
 
 The site at [www.crestafund.com](https://www.crestafund.com), served by GitHub Pages from the `main` branch.
-It is one plain HTML page with one stylesheet: no build step, no scripts, no outside services.
+It is one plain HTML page with one stylesheet and two small scripts, for the opening picture and the light and dark switch. There is no build step.
+The only outside service is YouTube, which supplies the three video pictures.
 
 | File | What it is |
 |---|---|
 | `index.html` | All the text |
 | `assets/site.css` | All the styling. Colors are named at the top |
+| `assets/theme.js` | The light and dark switch |
+| `assets/hero.js` | The moving dots in the opening picture |
 | `assets/fonts/` | Mona Sans, under the SIL Open Font License |
 | `assets/images/share.png` | The picture shown when the link is shared |
 | `downloads/` | The programs visitors can download |
