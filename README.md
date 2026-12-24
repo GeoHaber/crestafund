@@ -24,6 +24,7 @@ Then open http://localhost:8888.
 ## Before publishing
 
 Look for `class="gap"` in `index.html`. Each one is a visible note marking something to fill in or remove.
+The automatic check fails while any are left.
 
 ## Replace a download
 

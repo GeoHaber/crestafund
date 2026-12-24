@@ -11,7 +11,7 @@
   const phone = matchMedia('(max-width: 820px)');
   const COLORS = ['#ffb454', '#ffe3b8', '#8fd6ff', '#ffffff'];
   const HOLD = 5200;
-  let layers = [], W = 0, H = 0, dpr = 1, era = 0, since = 0, playing = !still.matches, visible = true, frame = 0, before = 0;
+  let layers = [], W = 0, H = 0, dpr = 1, era = 0, since = 0, playing = !still.matches, visible = true, frame = 0, before = 0, flowing = false, slow = 0, trims = 0;
   const mouse = { x: -9999, y: -9999 };
 
   // Each picture is drawn on a 400 by 400 square, then turned into dots.
@@ -51,16 +51,21 @@
     },
   ];
 
+  // Picks random points where the drawing has ink, more of them where it is darker.
   function sample(paint, count) {
     const s = document.createElement('canvas'); s.width = s.height = 400;
     const c = s.getContext('2d', { willReadFrequently: true }); paint(c);
-    const a = c.getImageData(0, 0, 400, 400).data, out = [];
-    for (let tries = 0; out.length < count && tries < count * 60; tries++) {
-      const x = Math.random() * 400, y = Math.random() * 400;
-      if (Math.random() * 255 < a[((y | 0) * 400 + (x | 0)) * 4 + 3]) out.push([x / 400 - .5, y / 400 - .5]);
-    }
-    while (out.length < count) out.push([0, 0]);
-    return out;
+    const a = c.getImageData(0, 0, 400, 400).data, sums = new Float64Array(160000);
+    let sum = 0, edge = 0;
+    for (let i = 0; i < 160000; i++) { sums[i] = sum += a[i * 4 + 3]; if (i < 400) edge = sum; }
+    // The top row is always empty. If it is not, the browser is hiding the real pixels for privacy.
+    if (!sum || edge > 4000) throw new Error('This browser does not let the page read its drawings');
+    return Array.from({ length: count }, () => {
+      const goal = Math.random() * sum;
+      let lo = 0, hi = 159999;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (sums[mid] > goal) hi = mid; else lo = mid + 1; }
+      return [(lo % 400 + Math.random()) / 400 - .5, ((lo / 400 | 0) + Math.random()) / 400 - .5];
+    });
   }
 
   function build() {
@@ -71,19 +76,28 @@
       const born = steps.findIndex(n => i < n);
       layers[born].push({ at: shapes.map(s => s[i]), x: Math.random() * W, y: Math.random() * H, d: .035 + Math.random() * .05, r: (born === 0 ? 1.35 : .95) + Math.random() * 1.1, p: Math.random() * 7 });
     }
+    for (let i = 0; i < trims; i++) trim();
   }
 
+  // Slow computer: half as many dots, each a little larger. At most twice.
+  function trim() { layers = layers.map(l => l.filter((p, i) => i % 2 && (p.r *= 1.25))); }
+
   function size() {
-    dpr = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth; H = canvas.clientHeight;
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(9e6 / (W * H || 1))); // keeps memory modest on very large screens
     canvas.width = W * dpr; canvas.height = H * dpr;
   }
 
   // Moves every dot a step towards its place. Returns true while any is still on its way.
   function paint(now, jump) {
     const small = phone.matches;
-    const side = small ? Math.min(W * .86, 400) : Math.min(W * .45, H * .78, 640);
-    const cx = small ? W / 2 : W * .745, cy = small ? side * .5 + 12 : H * .47;
-    const ticks = Math.min((now - before) * .06, 6); before = now; // same speed on slow and fast screens
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const view = Math.min(H, Math.max(innerHeight - 4 * rem, 300)); // the part seen before scrolling
+    const side = small ? Math.min(W * .86, 25 * rem) : Math.min(W * .45, view * .78, 40 * rem);
+    const cx = small ? W / 2 : Math.min(W * .745, W / 2 + 31 * rem), cy = small ? side * .5 + 12 : view * .47;
+    const gap = now - before; before = now;
+    const ticks = gap > 250 || gap < 0 ? 1 : gap * .06; // same speed on slow and fast screens, and no jump after a rest
+    const dot = 1.5 * Math.max(1, Math.min(rem, innerWidth / 100) / 16);
     let moving = false;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     layers.forEach((layer, born) => {
@@ -99,7 +113,7 @@
         const f = jump ? 1 : 1 - (1 - p.d) ** ticks, mx = tx - p.x, my = ty - p.y;
         p.x += mx * f; p.y += my * f;
         if (!jump && mx * mx + my * my > .05) moving = true;
-        if (p.y < H) ctx.fillRect(p.x, p.y, p.r * 1.5, p.r * 1.5);
+        if (p.y < H) ctx.fillRect(p.x, p.y, p.r * dot, p.r * dot);
       }
     });
     return moving;
@@ -107,10 +121,14 @@
 
   // Draws only while something moves: once paused and settled, it stops until woken.
   function loop(now) {
-    frame = 0;
+    const steady = flowing, gap = now - before;
+    frame = 0; flowing = false;
     if (!visible || document.hidden || still.matches) return;
     if (playing && now - since > HOLD) era < 3 ? show(era + 1) : setPlaying(false);
-    if (paint(now) || playing) wake();
+    // Count only frames that directly follow another, so a rest or one hiccup is not taken for slowness.
+    if (steady) slow = Math.max(0, slow + (gap > 42 ? 1 : -1));
+    if (slow > 30 && trims < 2) { trim(); trims++; slow = 0; }
+    if (paint(now) || playing) { wake(); flowing = true; }
   }
   function wake() {
     if (still.matches) paint(0, true);
@@ -127,6 +145,8 @@
   }
 
   function start() {
+    if (document.documentElement.classList.contains('plain')) return plain(); // too late: do not move the page under the reader
+    size(); build();
     let small = phone.matches;
     buttons.forEach((b, i) => b.addEventListener('click', () => { setPlaying(false); show(i); }));
     pause.addEventListener('click', () => { if (!playing && era === 3) show(0); setPlaying(!playing); });
@@ -138,17 +158,21 @@
     new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; if (visible) { since = performance.now(); wake(); } }).observe(canvas);
     document.addEventListener('visibilitychange', () => { since = performance.now(); if (!document.hidden) wake(); });
     new ResizeObserver(() => {
+      if (!canvas.clientWidth) return; // hidden while printing
       size(); if (small !== phone.matches) { small = phone.matches; build(); }
       paint(performance.now(), still.matches); wake();
     }).observe(canvas);
     still.addEventListener('change', calm);
-    hero.classList.add('ready'); size(); build(); show(0); calm();
+    document.documentElement.classList.add('js'); hero.classList.add('ready'); show(0); calm();
   }
   function calm() { // visitors who ask for less motion get still pictures
     pause.hidden = still.matches;
     if (still.matches) { playing = false; show(3); } else setPlaying(true);
   }
 
+  function plain() { document.documentElement.classList.remove('js'); canvas.remove(); } // no picture: the page closes the space
+
+  if (!ctx) return plain();
   const font = document.fonts.load('800 40px "Mona Sans"').catch(() => {});
-  Promise.race([font, new Promise(done => setTimeout(done, 1500))]).then(start);
+  Promise.race([font, new Promise(done => setTimeout(done, 1500))]).then(start).catch(plain);
 })();

@@ -32,6 +32,8 @@ jobs:
               if target.startswith(('http://', 'https://', 'mailto:', 'data:', '#')):
                   continue
               assert pathlib.Path(target).exists(), f'Missing local asset: {target}'
+          for target in re.findall(r'url\(([^)]+)\)', pathlib.Path('assets/site.css').read_text(encoding='utf-8')):
+              assert (pathlib.Path('assets') / target).exists(), f'Missing stylesheet file: {target}'
           print('crestafund static asset check OK')
           "
 
@@ -50,3 +52,7 @@ jobs:
               assert f'Get-FileHash {f.name}' in entry[0], f'Check instructions do not name {f.name}'
           print('download checksums OK')
           "
+
+      - name: Refuse to publish while a note to fill in is still visible
+        run: |
+          if grep -n 'class="gap"' index.html; then echo 'Fill in or remove the notes above first'; exit 1; fi
